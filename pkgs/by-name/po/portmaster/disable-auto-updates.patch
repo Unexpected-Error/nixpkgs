@@ -1,0 +1,16 @@
+Disable automatic binary update checks so the Nix package manager manages
+Portmaster upgrades. Intel/filter-list updates are left fully enabled: they
+write only to the writable data directory and are independent of the binary.
+
+--- a/service/config.go
++++ b/service/config.go
+@@ -164,8 +164,8 @@ func MakeUpdateConfigs(svcCfg *ServiceConfig) (binaryUpdateConfig, intelUpdateConfig *updates.Config, err error) {
+ 			Ignore:            []string{},               // "databases", "intel" and "config.json" not needed here since they are not in the bin dir.
+ 			IndexURLs:         svcCfg.BinariesIndexURLs, // May be changed by config during instance startup.
+ 			IndexFile:         "index.json",
+ 			Verify:            svcCfg.VerifyBinaryUpdates,
+-			AutoCheck:         true, // May be changed by config during instance startup.
++			AutoCheck:         false, // Disabled: binary updates are managed by the Nix package manager.
+ 			AutoDownload:      false,
+ 			AutoApply:         false,
+ 			NeedsRestart:      true,
